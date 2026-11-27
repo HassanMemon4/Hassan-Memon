@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctors | Your Health, Our Priority</title>
+<meta name="description" content="Doctors medical practice: general checkups, dental care, pediatrics, cardiology, lab tests and vaccinations.">
+<style>
+  :root {
+    --white: #ffffff;
+    --soft-blue: #eef6fb;
+    --blue-100: #d7ebf7;
+    --blue-500: #2f8fd8;
+    --blue-700: #1b5f93;
+    --accent: #14b8a6;
+    --accent-dark: #0f9688;
+    --text: #1f2d3d;
+    --muted: #5b6b7d;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(27, 95, 147, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text); background: var(--white); line-height: 1.6; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  section { padding: 96px 6%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 56px; }
+  .eyebrow {
+    color: var(--accent-dark); font-weight: 700; font-size: 0.82rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .section-title h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--blue-700); margin-top: 8px; line-height: 1.2; }
+
+  /* Image with graceful fallback if a photo fails to load */
+  .photo { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+  .img-wrap {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    background: linear-gradient(135deg, var(--blue-100), #bfe3f5); box-shadow: var(--shadow);
+  }
+
+  .btn {
+    display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 600;
+    border: 2px solid transparent; cursor: pointer; font-size: 1rem; text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(20,184,166,0.3); }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(20,184,166,0.4); background: var(--accent-dark); }
+  .btn-outline { background: transparent; color: var(--blue-700); border-color: var(--blue-500); }
+  .btn-outline:hover { background: var(--blue-500); color: #fff; transform: translateY(-3px); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 6%; background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(10px); box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+  .logo { font-size: 1.6rem; font-weight: 800; color: var(--blue-700); letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; align-items: center; list-style: none; }
+  .nav-links a { font-weight: 500; transition: color 0.2s; }
+  .nav-links a:not(.btn):hover { color: var(--accent); }
+  .nav-links .btn { padding: 10px 22px; }
+  .menu-toggle {
+    display: none; background: none; border: none; font-size: 1.8rem;
+    cursor: pointer; color: var(--blue-700); line-height: 1;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding: 130px 6% 80px;
+    background: linear-gradient(160deg, var(--white) 35%, var(--soft-blue) 100%);
+    display: flex; align-items: center;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-text h1 {
+    font-size: clamp(2.4rem, 4.6vw, 3.9rem); color: var(--blue-700);
+    line-height: 1.1; margin: 12px 0 20px; letter-spacing: -0.02em;
+  }
+  .hero-text p { color: var(--muted); font-size: 1.12rem; margin-bottom: 36px; max-width: 520px; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-media { position: relative; }
+  .hero-media .img-wrap { height: 520px; }
+  .hero-media .photo { height: 100%; }
+  .float-card {
+    position: absolute; background: #fff; border-radius: 14px; padding: 14px 18px;
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px;
+    font-size: 0.9rem; font-weight: 600; color: var(--blue-700);
+  }
+  .float-card.one { left: -24px; bottom: 60px; }
+  .float-card.two { right: -20px; top: 40px; }
+  .float-icon {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--soft-blue);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+
+  /* TRUST BAR */
+  .trust { background: var(--blue-700); color: #fff; padding: 48px 6%; }
+  .trust-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center;
+  }
+  .trust-grid strong { display: block; font-size: 2.2rem; color: #9be8df; line-height: 1.2; }
+
+  /* ABOUT */
+  .about { background: var(--soft-blue); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .split .img-wrap { height: 440px; }
+  .split h2 { color: var(--blue-700); font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 10px 0 16px; line-height: 1.2; }
+  .split p { color: var(--muted); margin-bottom: 14px; }
+  .checklist { list-style: none; margin: 22px 0 30px; }
+  .checklist li { padding-left: 30px; position: relative; margin-bottom: 10px; color: var(--text); font-weight: 500; }
+  .checklist li::before {
+    content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px;
+    background: var(--accent); color: #fff; border-radius: 50%;
+    font-size: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: 700;
+    margin-top: 3px;
+  }
+  .canvas-box { height: 440px; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+  .canvas-box canvas { display: block; width: 100% !important; height: 100% !important; }
+
+  /* SERVICES */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .card {
+    background: #fff; border-radius: var(--radius); padding: 36px 28px;
+    box-shadow: var(--shadow); border: 1px solid var(--blue-100);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(27,95,147,0.2); }
+  .icon {
+    width: 60px; height: 60px; border-radius: 16px; background: var(--soft-blue);
+    display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 20px;
+  }
+  .card h3 { color: var(--blue-700); margin-bottom: 8px; font-size: 1.2rem; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+  .service-strip { margin-bottom: 56px; }
+  .service-strip .img-wrap { height: 300px; }
+
+  /* TEAM */
+  .team { background: var(--soft-blue); }
+  .team-card { text-align: center; padding: 0 0 28px; overflow: hidden; }
+  .team-card .img-wrap { height: 280px; border-radius: 0; box-shadow: none; }
+  .team-card h3 { margin: 22px 20px 6px; }
+  .team-card p { margin: 0 20px; }
+  .specialty { color: var(--accent-dark); font-weight: 700; font-size: 0.9rem; margin-bottom: 10px !important; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--white); }
+  .stars { color: #f5b301; letter-spacing: 3px; margin-bottom: 14px; font-size: 1.1rem; }
+  .quote { font-style: italic; color: var(--muted); margin-bottom: 24px; }
+  .patient { display: flex; align-items: center; gap: 12px; }
+  .patient img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .patient-avatar {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--blue-100);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+  }
+  .patient strong { color: var(--blue-700); display: block; line-height: 1.2; }
+  .patient small { color: var(--muted); }
+
+  /* BOOKING */
+  .booking { background: var(--soft-blue); }
+  .booking-form {
+    max-width: 780px; margin: 0 auto; background: #fff; padding: 48px;
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .booking-form .full { grid-column: 1 / -1; }
+  .booking-form label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--blue-700); }
+  .booking-form input, .booking-form select, .booking-form textarea {
+    width: 100%; padding: 14px 16px; border: 1.5px solid var(--blue-100);
+    border-radius: 12px; font: inherit; background: var(--soft-blue); color: var(--text);
+    transition: border 0.2s, box-shadow 0.2s;
+  }
+  .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+    outline: none; border-color: var(--blue-500); box-shadow: 0 0 0 4px rgba(47,143,216,0.15);
+  }
+  .booking-form textarea { min-height: 120px; resize: vertical; }
+  .booking-form .btn { width: 100%; font-size: 1.05rem; }
+  .form-success { display: none; grid-column: 1 / -1; background: #e6f9f6; color: var(--accent-dark); padding: 14px; border-radius: 12px; font-weight: 600; text-align: center; }
+
+  /* CONTACT */
+  .contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: stretch; }
+  .contact-info h2 { color: var(--blue-700); font-size: 2rem; margin: 8px 0 24px; }
+  .contact-item { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+  .contact-item .float-icon { flex-shrink: 0; }
+  .contact-item strong { color: var(--blue-700); display: block; }
+  .contact-item span { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  td, th { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--blue-100); }
+  th { background: var(--blue-100); color: var(--blue-700); }
+  .map-box { min-height: 380px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .map-box .img-wrap { height: 100%; border-radius: 0; box-shadow: none; }
+
+  /* FOOTER */
+  footer { background: var(--blue-700); color: #d7ebf7; padding: 64px 6% 24px; }
+  .footer-grid { max-width: 1200px; margin: 0 auto 40px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  footer .logo { color: #fff; }
+  footer h4 { color: #fff; margin-bottom: 14px; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 10px; }
+  footer a:hover { color: #9be8df; }
+  .socials { display: flex; gap: 12px; margin-top: 18px; }
+  .socials a {
+    width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .socials a:hover { background: var(--accent); transform: translateY(-3px); }
+  .copyright {
+    text-align: center; border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 22px; font-size: 0.9rem; max-width: 1200px; margin: 0 auto;
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .hero-inner, .split, .contact-grid { grid-template-columns: 1fr; }
+    .hero { min-height: auto; padding-top: 120px; }
+    .hero-text { text-align: center; }
+    .hero-text p { margin-left: auto; margin-right: auto; }
+    .hero-buttons { justify-content: center; }
+    .hero-media .img-wrap { height: 400px; }
+    .float-card.one { left: 10px; }
+    .float-card.two { right: 10px; }
+    .split .img-wrap { height: 340px; }
+    .canvas-box { height: 340px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      position: fixed; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: #fff; padding: 10px 6% 20px; display: none;
+      box-shadow: 0 14px 24px rgba(0,0,0,0.08);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; border-bottom: 1px solid var(--blue-100); }
+    .nav-links li a { display: block; padding: 14px 0; }
+    .nav-links .btn { margin: 14px 0 6px; display: block; text-align: center; padding: 14px; }
+    section { padding: 72px 6%; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .booking-form { grid-template-columns: 1fr; padding: 28px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .float-card { font-size: 0.8rem; padding: 10px 12px; }
+    .float-card.one { bottom: 16px; }
+    .float-card.two { top: 16px; }
+    .hero-media .img-wrap { height: 340px; }
+    .service-strip .img-wrap { height: 220px; }
+    .map-box { min-height: 300px; }
+  }
+  @media (max-width: 420px) {
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .trust-grid strong { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo">Doctor<span>s</span></a>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" id="menuBtn">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="btn btn-primary">Book Appointment</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text reveal visible">
+      <span class="eyebrow">Trusted Family Healthcare</span>
+      <h1>Your Health, Our Priority</h1>
+      <p>Compassionate, expert medical care for your whole family. Modern facilities, experienced doctors, and appointments that fit your life.</p>
+      <div class="hero-buttons">
+        <a href="#booking" class="btn btn-primary">Book Appointment</a>
+        <a href="tel:+10000000000" class="btn btn-outline">Call Us</a>
+      </div>
+    </div>
+    <div class="hero-media reveal visible">
+      <div class="img-wrap">
+        <img class="photo" alt="Friendly doctor with a stethoscope smiling at the camera"
+             src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="float-card one"><div class="float-icon">🩺</div><div>24/7 Emergency<br><small style="font-weight:400;color:var(--muted)">Always here for you</small></div></div>
+      <div class="float-card two"><div class="float-icon">⭐</div><div>4.9 Rating<br><small style="font-weight:400;color:var(--muted)">From 2,000+ reviews</small></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="trust">
+  <div class="trust-grid">
+    <div><strong>20+</strong>Years Experience</div>
+    <div><strong>10,000+</strong>Patients Treated</div>
+    <div><strong>100%</strong>Board-Certified Doctors</div>
+    <div><strong>24/7</strong>Emergency Line</div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container split">
+    <div class="img-wrap reveal">
+      <img class="photo" alt="Modern clinic reception area"
+           src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80"
+           onerror="this.style.display='none'">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">About Us</span>
+      <h2>About Doctors</h2>
+      <p>Doctors was founded on a simple belief: every patient deserves respect, clear answers, and care that puts them first.</p>
+      <p>Our mission is to make quality healthcare accessible, personal, and easy to understand, using modern technology alongside the warmth of a family practice.</p>
+      <ul class="checklist">
+        <li>Integrity in every diagnosis and conversation</li>
+        <li>Compassion for patients of all ages</li>
+        <li>Continuous learning and modern equipment</li>
+      </ul>
+      <a href="#booking" class="btn btn-primary">Meet Our Doctors</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-title reveal"><span class="eyebrow">What We Do</span><h2>Our Services</h2></div>
+    <div class="service-strip reveal">
+      <div class="img-wrap">
+        <img class="photo" alt="Doctor examining a patient in a bright consultation room"
+             src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1400&q=80"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><div class="icon">🩺</div><h3>General Checkups</h3><p>Routine exams and preventive screenings for all ages.</p></div>
+      <div class="card reveal"><div class="icon">🦷</div><h3>Dental Care</h3><p>Cleanings, fillings, and gentle dental treatment.</p></div>
+      <div class="card reveal"><div class="icon">👶</div><h3>Pediatrics</h3><p>Caring health services for infants, children, and teens.</p></div>
+      <div class="card reveal"><div class="icon">❤️</div><h3>Cardiology</h3><p>Heart health assessments and long-term cardiac care.</p></div>
+      <div class="card reveal"><div class="icon">🧪</div><h3>Lab Tests</h3><p>Fast, accurate diagnostics with clear results.</p></div>
+      <div class="card reveal"><div class="icon">💉</div><h3>Vaccinations</h3><p>Immunizations for children, adults, and travelers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" style="background:var(--soft-blue);">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">Advanced Diagnostics</span>
+      <h2>Technology That Cares</h2>
+      <p>From in-house lab testing to advanced cardiac monitoring, our tools help us find answers faster and treat you with greater precision.</p>
+      <p>Explore the interactive view on the right. Drag or move your mouse over it.</p>
+    </div>
+    <div class="canvas-box reveal" id="helix-box" aria-label="Interactive 3D visual"></div>
+  </div>
+</section>
+
+<section id="team" class="team">
+  <div class="container">
+    <div class="section-title reveal"><span class="eyebrow">Meet the Experts</span><h2>Our Team</h2></div>
+    <div class="grid-4">
+      <div class="card team-card reveal">
+        <div class="img-wrap"><img class="photo" alt="Dr. Sarah Ahmed, General Medicine"
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" onerror="this.parentElement.innerHTML='<div style=\'height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem\'>👩‍⚕️</div>'"></div>
+        <h3>Dr. Sarah Ahmed</h3><p class="specialty">General Medicine</p><p>Dedicated to preventive care and patient education.</p>
+      </div>
+      <div class="card team-card reveal">
+        <div class="img-wrap"><img class="photo" alt="Dr. Omar Khan, Cardiology"
+          src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" onerror="this.parentElement.innerHTML='<div style=\'height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem\'>👨‍⚕️</div>'"></div>
+        <h3>Dr. Omar Khan</h3><p class="specialty">Cardiology</p><p>Specialist in heart health and cardiovascular prevention.</p>
+      </div>
+      <div class="card team-card reveal">
+        <div class="img-wrap"><img class="photo" alt="Dr. Ayesha Malik, Pediatrics"
+          src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" onerror="this.parentElement.innerHTML='<div style=\'height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem\'>👩‍⚕️</div>'"></div>
+        <h3>Dr. Ayesha Malik</h3><p class="specialty">Pediatrics</p><p>Passionate about child development and family wellness.</p>
+      </div>
+      <div class="card team-card reveal">
+        <div class="img-wrap"><img class="photo" alt="Dr. Ali Raza, Dentistry"
+          src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" onerror="this.parentElement.innerHTML='<div style=\'height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem\'>👨‍⚕️</div>'"></div>
+        <h3>Dr. Ali Raza</h3><p class="specialty">Dentistry</p><p>Focused on comfortable, modern dental care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <div class="section-title reveal"><span class="eyebrow">Patient Stories</span><h2>What Our Patients Say</h2></div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The staff made me feel at ease from the moment I walked in. Truly caring doctors."</p>
+        <div class="patient"><div class="patient-avatar">🙂</div><div><strong>Hina R.</strong><small>Verified Patient</small></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Booking was simple and I was seen on time. The results were explained clearly."</p>
+        <div class="patient"><div class="patient-avatar">😊</div><div><strong>Bilal A.</strong><small>Verified Patient</small></div></div>
+      </div>
+      <div class="card reveal">
+        <div class="stars">★★★★☆</div>
+        <p class="quote">"My children actually look forward to their pediatric visits now. Thank you!"</p>
+        <div class="patient"><div class="patient-avatar">👩</div><div><strong>Sana K.</strong><small>Verified Patient</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="booking">
+  <div class="container">
+    <div class="section-title reveal"><span class="eyebrow">Get Started</span><h2>Book an Appointment</h2></div>
+    <form class="booking-form reveal" id="bookingForm">
+      <div><label for="name">Full Name</label><input id="name" type="text" required placeholder="Your name"></div>
+      <div><label for="phone">Phone</label><input id="phone" type="tel" required placeholder="+1 000 000 0000"></div>
+      <div><label for="email">Email</label><input id="email" type="email" required placeholder="you@example.com"></div>
+      <div><label for="date">Preferred Date</label><input id="date" type="date" required></div>
+      <div class="full"><label for="dept">Department</label>
+        <select id="dept">
+          <option>General Checkup</option><option>Dental Care</option><option>Pediatrics</option>
+          <option>Cardiology</option><option>Lab Tests</option><option>Vaccinations</option>
+        </select>
+      </div>
+      <div class="full"><label for="msg">Message</label><textarea id="msg" placeholder="Tell us briefly how we can help"></textarea></div>
+      <div class="full"><button class="btn btn-primary" type="submit">Submit Request</button></div>
+      <div class="form-success" id="formSuccess">Thank you! We will confirm your appointment shortly.</div>
+    </form>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Contact Information</h2>
+      <div class="contact-item"><div class="float-icon">📍</div><div><strong>Address</strong><span>123 Health Street, Your City, Country</span></div></div>
+      <div class="contact-item"><div class="float-icon">📞</div><div><strong>Phone</strong><span>+1 000 000 0000</span></div></div>
+      <div class="contact-item"><div class="float-icon">✉️</div><div><strong>Email</strong><span>hello@doctors.example</span></div></div>
+      <table>
+        <tr><th>Day</th><th>Hours</th></tr>
+        <tr><td>Monday – Friday</td><td>8:00 AM – 8:00 PM</td></tr>
+        <tr><td>Saturday</td><td>9:00 AM – 5:00 PM</td></tr>
+        <tr><td>Sunday</td><td>Emergency only</td></tr>
+      </table>
+    </div>
+    <div class="map-box reveal">
+      <div class="img-wrap">
+        <img class="photo" alt="Clinic location on a city map"
+             src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">Doctor<span>s</span></div>
+      <p style="margin-top:12px; max-width:320px;">Your health, our priority. Care you can trust, every step of the way.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="X">x</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>123 Health Street</li>
+        <li>+1 000 000 0000</li>
+        <li>hello@doctors.example</li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">© 2026 Doctors. All rights reserved.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Booking form confirmation
+  document.getElementById('bookingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    e.target.reset();
+  });
+
+  // 3D DNA helix
+  (function () {
+    const box = document.getElementById('helix-box');
+    if (!window.THREE || !box) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
+    camera.position.set(0, 0, 14);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(box.clientWidth, box.clientHeight);
+    box.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    const light = new THREE.DirectionalLight(0xffffff, 0.9);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    const helix = new THREE.Group();
+    const blue = new THREE.MeshStandardMaterial({ color: 0x2f8fd8, roughness: 0.3 });
+    const teal = new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.3 });
+    const bar = new THREE.MeshStandardMaterial({ color: 0xbfe3f5 });
+    const sphereGeo = new THREE.SphereGeometry(0.28, 24, 24);
+    const barGeo = new THREE.CylinderGeometry(0.06, 0.06, 1, 12);
+
+    const turns = 3, points = 60, radius = 2.2, height = 9;
+    for (let i = 0; i < points; i++) {
+      const t = i / points;
+      const angle = t * Math.PI * 2 * turns;
+      const y = (t - 0.5) * height;
+      [0, Math.PI].forEach((offset, k) => {
+        const s = new THREE.Mesh(sphereGeo, k === 0 ? blue : teal);
+        s.position.set(Math.cos(angle + offset) * radius, y, Math.sin(angle + offset) * radius);
+        helix.add(s);
+      });
+      if (i % 2 === 0) {
+        const b = new THREE.Mesh(barGeo, bar);
+        b.scale.y = radius * 2;
+        b.position.y = y;
+        b.rotation.z = Math.PI / 2;
+        b.rotation.y = angle;
+        helix.add(b);
+      }
+    }
+    scene.add(helix);
+
+    // Floating particles
+    const count = 150;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < pos.length; i++) pos[i] = (Math.random() - 0.5) * 22;
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const particles = new THREE.Points(particleGeo,
+      new THREE.PointsMaterial({ color: 0x14b8a6, size: 0.08, transparent: true, opacity: 0.7 }));
+    scene.add(particles);
+
+    // Mouse / touch tilt
+    let tx = 0, ty = 0;
+    const onMove = (x, y) => {
+      const r = box.getBoundingClientRect();
+      tx = ((y - r.top) / r.height - 0.5) * 0.4;
+      ty = ((x - r.left) / r.width - 0.5) * 0.6;
+    };
+    box.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+    box.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    box.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      helix.rotation.y += 0.005;
+      helix.rotation.x += (tx - helix.rotation.x) * 0.05;
+      helix.rotation.z += (ty - helix.rotation.z) * 0.05;
+      particles.rotation.y -= 0.0007;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      const w = box.clientWidth, h = box.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  })();
+</script>
+</body>
+</html>
